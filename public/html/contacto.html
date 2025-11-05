@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PintuPro | Contacto</title>
+  <link rel="stylesheet" href="/styles/styles.css" />
+  <script defer src="/js/auth.js"></script>
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="header">
+    <div class="brand">
+      <img src="/images/logo.png.jpg" alt="Logo PintuPro" />
+      <h1 class="site-title">PintuPro</h1>
+    </div>
+     <button class="menu-toggle">☰</button>
+    <nav>
+      <a href="/">Inicio</a>
+      <a href="/vision">Visión</a>
+      <a href="/mision">Misión</a>
+      <a href="/services">Servicios</a>
+      <a href="/contact" class="active">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- Formulario de contacto -->
+  <main class="contacto">
+    <h2>Contáctanos</h2>
+    <p class="intro">¿Tienes alguna duda o quieres una cotización? ¡Déjanos un mensaje!</p>
+
+    <form id="contactForm" action="https://formspree.io/f/xovkkpdj" method="POST">
+      <div class="form-group">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="Tu correo" required>
+      </div>
+
+      <div class="form-group">
+        <label for="asunto">Asunto</label>
+        <input type="text" id="asunto" name="asunto" placeholder="Motivo del mensaje" required>
+      </div>
+
+      <div class="form-group">
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" rows="6" placeholder="Escribe tu mensaje..." required></textarea>
+      </div>
+
+      <button type="submit" class="btn-enviar">Enviar mensaje</button>
+      <p id="form-status" class="form-status"></p>
+    </form>
+  </main>
+
+
+  <footer class="footer">
+    <p>&copy; 2025 PintuPro - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- Script para enviar el formulario -->
+  <script>
+    const form = document.getElementById("contactForm");
+    const status = document.getElementById("form-status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+
+      try {
+        const response = await fetch(form.action, {
+          method: form.method,
+          body: data,
+          headers: { Accept: "application/json" },
+        });
+
+        if (response.ok) {
+          status.textContent = "✅ ¡Mensaje enviado con éxito! Gracias por contactarnos.";
+          status.style.color = "green";
+          form.reset();
+        } else {
+          status.textContent = "⚠️ Ocurrió un error al enviar tu mensaje. Intenta nuevamente.";
+          status.style.color = "red";
+        }
+      } catch {
+        status.textContent = "⚠️ Error de conexión. Revisa tu internet e intenta nuevamente.";
+        status.style.color = "red";
+      }
+    });
+  </script>
+  <script>
+  const menuToggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".header nav");
+
+  menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+  });
+</script>
+</body>
+</html>

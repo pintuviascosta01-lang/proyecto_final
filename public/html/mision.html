@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Misión - Pintu Pro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+ <link rel="stylesheet" href="/styles/styles.css" />
+<script defer src="/js/auth.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="/images/logo.png.jpg" alt="Logo">
+      <h1>Pintu Pro</h1>
+    </div>
+    <button class="menu-toggle">☰</button>
+    <nav><a href="/">Inicio</a><a href="/services">Servicios</a></nav>
+  </header>
+  <div class="container">
+    <section class="card">
+      <h2>Nuestra Misión</h2>
+      <p>Brindar servicios de pintura y demarcación vial de alta calidad, garantizando seguridad, visibilidad y orden en las vías públicas y privadas. Nos comprometemos a utilizar materiales duraderos, tecnología adecuada y personal calificado para contribuir al tránsito seguro y eficiente de peatones y conductores.</p>
+    </section>
+  </div>
+  <footer><small>© 2025 Pintu Pro</small></footer>
+<script>
+  const menuToggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".header nav");
+
+  menuToggle.addEventListener("click", () => {
+    nav.classList.toggle("active");
+  });
+</script>
+</body>
+</html>

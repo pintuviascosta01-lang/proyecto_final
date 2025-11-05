@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pintu Pro - Inicio</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/styles/styles.css" />
+    <script defer src="/js/auth.js"></script>
+    <script defer src="/js/home.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img src="/images/logo.png.jpg" alt="Logo" />
+        <h1>Pintu Pro</h1>
+      </div>
+      <button class="menu-toggle">☰</button>
+      <nav id="nav_items">
+        <a href="/">Inicio</a>
+        <a href="/vision">Visión</a>
+        <a href="/mision">Misión</a>
+        <a href="/services">Servicios</a>
+        <a href="/contact" class="active">Contacto</a>
+        <a href="/login" class="active">Login</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <section class="hero">
+        <div class="carousel">
+          <div class="carousel-inner">
+            <img src="/images/road1.png.jpg" alt="c1" class="active" />
+            <img src="/images/road2.png.jpg" alt="c2" />
+            <img src="/images/road3.png.jpg" alt="c3" />
+          </div>
+          <div class="controls">
+            <button id="prev">‹</button>
+            <button id="next">›</button>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">
+          <h2>Proyectos destacados</h2>
+        </div>
+        <div id="proyectosDestacados" class="projects-grid"></div>
+        <div style="text-align: center; margin-top: 16px">
+          <a class="primary btn" href="/proyect">Ver todos los proyectos</a>
+        </div>
+      </section>
+    </div>
+
+    <footer><small>© 2025 Pintu Pro</small></footer>
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector(".header nav");
+
+      menuToggle.addEventListener("click", () => {
+        nav.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>

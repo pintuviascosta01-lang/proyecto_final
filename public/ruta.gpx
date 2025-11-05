@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gpx version="1.1" creator="ChatGPT">
+  <trk>
+    <name>El Carmen de Bolívar a Cartagena</name>
+    <trkseg>
+      <trkpt lat="9.7174" lon="-75.1202"></trkpt>
+      <trkpt lat="9.8200" lon="-75.0600"></trkpt>
+      <trkpt lat="9.9300" lon="-75.0200"></trkpt>
+      <trkpt lat="10.1000" lon="-75.1500"></trkpt>
+      <trkpt lat="10.2500" lon="-75.3500"></trkpt>
+      <trkpt lat="10.3997" lon="-75.5144"></trkpt>
+    </trkseg>
+  </trk>
+</gpx>

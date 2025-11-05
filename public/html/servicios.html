@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pintu Pro - Servicios</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="/styles/styles.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-gpx/1.7.0/gpx.min.js"></script>
+    <script defer src="/js/auth.js"></script>
+    <script defer src="/js/servicios.js"></script>
+    <script defer src="/js/simulador.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img src="/images/logo.png.jpg" alt="Logo" />
+        <h1>Pintu Pro</h1>
+      </div>
+      <button class="menu-toggle">☰</button>
+      <nav>
+        <a href="/">Inicio</a>
+        <a href="/vision">Visión</a>
+        <a href="/mision">Misión</a>
+        <a href="/services">Servicios</a>
+        <a href="/contact" class="active">Contacto</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <section class="map-section card">
+        <h2>Simulador de Rutas GPX</h2>
+
+        <div class="gpx-controls">
+          <input id="gpxFile" type="file" accept=".gpx" />
+          <input
+            id="startCoord"
+            type="text"
+            placeholder="Inicio lat,lon (ej:10.2,-75.5)"
+          />
+          <input
+            id="endCoord"
+            type="text"
+            placeholder="Fin lat,lon (ej:10.5,-75.2)"
+          />
+          <button id="drawRouteBtn" class="ghost">Dibujar Trayecto</button>
+          <button
+            id="calcBudget"
+            class="primary admin-only"
+            style="display: none"
+          >
+            Calcular presupuesto
+          </button>
+        </div>
+
+        <div class="map-wrap">
+          <div id="map"></div>
+        </div>
+        <div id="budgetResult" style="margin-top: 12px"></div>
+      </section>
+
+      <section class="paint-section card">
+        <h2>Simulador de Pintura de Pared</h2>
+        <div class="paint-controls">
+          <input id="wallImage" type="file" accept="image/*" />
+          <label for="colorPicker">Color:</label>
+          <input id="colorPicker" type="color" value="#ff0000" />
+        </div>
+        <canvas
+          id="paintCanvas"
+          width="900"
+          height="400"
+          style="margin-top: 12px"
+        ></canvas>
+      </section>
+    </div>
+
+    <footer><small>© 2025 Pintu Pro</small></footer>
+    <script>
+      const menuToggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector(".header nav");
+
+      menuToggle.addEventListener("click", () => {
+        nav.classList.toggle("active");
+      });
+    </script>
+  </body>
+</html>
